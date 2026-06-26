@@ -1,0 +1,133 @@
+// Vibe — Social Mood Discovery Platform
+// Database Schema for Aurora DSQL (PostgreSQL-compatible)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  username      String    @unique
+  email         String    @unique
+  passwordHash  String
+  avatarUrl     String?
+  bio           String?
+  location      String?
+  latitude      Float?
+  longitude     Float?
+  currentStreak Int       @default(0)
+  longestStreak Int       @default(0)
+  lastVibeDate  DateTime?
+  vibes         Vibe[]
+  reactions     Reaction[]
+  following     Follow[]  @relation("follower")
+  followers     Follow[]  @relation("following")
+  matches       Match[]   @relation("matchUser1")
+  matchedWith   Match[]   @relation("matchUser2")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Vibe {
+  id         String    @id @default(cuid())
+  mood       Mood
+  emoji      String
+  color      String
+  text       String?
+  photoUrl   String?
+  songUrl    String?
+  songTitle  String?
+  songArtist String?
+  latitude   Float?
+  longitude  Float?
+  city       String?
+  country    String?
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reactions  Reaction[]
+  vibeScore  Int       @default(0)
+  isPublic   Boolean   @default(true)
+  expiresAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([mood, createdAt])
+  @@index([createdAt])
+  @@index([userId])
+  @@index([country])
+}
+
+model Reaction {
+  id        String       @id @default(cuid())
+  type      ReactionType
+  vibeId    String
+  vibe      Vibe         @relation(fields: [vibeId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime     @default(now())
+
+  @@unique([vibeId, userId])
+}
+
+model Match {
+  id        String   @id @default(cuid())
+  user1Id   String
+  user2Id   String
+  user1     User     @relation("matchUser1", fields: [user1Id], references: [id], onDelete: Cascade)
+  user2     User     @relation("matchUser2", fields: [user2Id], references: [id], onDelete: Cascade)
+  mood      Mood
+  score     Float
+  createdAt DateTime @default(now())
+
+  @@index([user1Id])
+  @@index([user2Id])
+}
+
+model Follow {
+  id          String   @id @default(cuid())
+  followerId  String
+  followingId String
+  follower    User     @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  following   User     @relation("following", fields: [followingId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+
+  @@unique([followerId, followingId])
+}
+
+model TrendingMood {
+  id        String   @id @default(cuid())
+  mood      Mood
+  count     Int
+  period    String
+  timestamp DateTime
+  createdAt DateTime @default(now())
+
+  @@index([period, timestamp])
+}
+
+enum Mood {
+  HAPPY
+  CHILL
+  ENERGETIC
+  SAD
+  CREATIVE
+  ANGRY
+  ROMANTIC
+  ADVENTUROUS
+  GRATEFUL
+  ANXIOUS
+  INSPIRED
+  NOSTALGIC
+}
+
+enum ReactionType {
+  RESONATE
+  HUG
+  ENERGY
+  FIRE
+}
