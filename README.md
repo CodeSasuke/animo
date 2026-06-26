@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌍 Vibe — Social Mood Discovery Platform
 
-## Getting Started
+> **Track 3: Million-scale global app** | Share your vibe. Find your people. Globally.
+> Built for the **AWS x Vercel Hackathon**.
 
-First, run the development server:
+Vibe is a real-time, global social discovery platform. Users share their current vibe (mood, emoji, color, optional photo/song) and get matched with people worldwide feeling the exact same way. It features an interactive, live global vibe map, trending mood statistics, and AI-driven emotional sentiment matching.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## 🏗️ Architecture
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│                        Vercel Edge Network                    │
+│  ┌────────────────────────────────────────────────────────┐  │
+│  │              Next.js 14 (App Router + SSR)              │  │
+│  │                                                        │  │
+│  │  /              → Landing + Live Globe                 │  │
+│  │  /auth/*        → Login / Register                     │  │
+│  │  /feed          → Vibe Feed (discover others' vibes)   │  │
+│  │  /post          → Create/Share your vibe               │  │
+│  │  /map           → Full-screen global vibe map          │  │
+│  │  /profile       → User profile + vibe history          │  │
+│  │  /trending      → Trending moods & vibes               │  │
+│  │  /api/*         → Serverless API routes                │  │
+│  └───────────────────────┬────────────────────────────────┘  │
+└──────────────────────────┼───────────────────────────────────┘
+                           │
+             ┌──────────────┼──────────────────┐
+             │              │                  │
+             ▼              ▼                  ▼
+    ┌────────────────┐ ┌──────────┐  ┌─────────────────┐
+    │  Aurora DSQL   │ │  AWS S3  │  │   OpenAI API    │
+    │  (Multi-region │ │  (Vibe   │  │   (Mood         │
+    │   PostgreSQL)  │ │  Photos) │  │    Analysis &   │
+    │                │ │          │  │    Matching)    │
+    │  • Users       │ └──────────┘  └─────────────────┘
+    │  • Vibes       │
+    │  • Matches     │
+    │  • Streaks     │
+    │  • Reactions   │
+    │  • Follows     │
+    └────────────────┘
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Why AWS Aurora DSQL?
+* **Multi-Region Strong Consistency:** Immediate global visibility. A user posting a vibe in Tokyo is instantly visible to a user in London.
+* **Serverless Scaling:** Handles dynamic scaling automatically when vibes go viral.
+* **PostgreSQL-Compatible:** Enables complex queries for geo-position mappings and mood aggregations.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Tech Stack
 
-## Learn More
+* **Frontend Framework:** Next.js 14 (App Router, Server Components)
+* **Styling:** Vanilla CSS with custom properties (highly premium dark-mode, glassmorphism design)
+* **Database & ORM:** AWS Aurora DSQL / PostgreSQL + Prisma ORM (using `@prisma/adapter-pg` driver)
+* **Authentication:** NextAuth.js v5
+* **Storage:** AWS S3 (vibe photo attachments)
+* **Artificial Intelligence:** OpenAI API (caption mood analysis, regional vibe analysis, matching scoring)
+* **Globe Projection:** HTML5 Canvas API + custom 2D Mercator projection mapping (highly performant alternative to WebGL)
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ⚙️ Setup & Installation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 1. Clone & Install Dependencies
+```bash
+npm install
+```
 
-## Deploy on Vercel
+### 2. Configure Environment Variables
+Create a `.env` file in the root of the project:
+```env
+# Database URL (Local Postgres or Aurora DSQL connection string)
+DATABASE_URL="postgresql://user:password@localhost:5432/vibe?schema=public"
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# NextAuth Configuration
+NEXTAUTH_SECRET="your-32-byte-secret"
+NEXTAUTH_URL="http://localhost:3000"
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# OpenAI Configuration
+OPENAI_API_KEY="sk-your-openai-key"
+
+# AWS S3 Configurations
+AWS_ACCESS_KEY_ID="your-access-key-id"
+AWS_SECRET_ACCESS_KEY="your-secret-access-key"
+AWS_REGION="us-east-1"
+AWS_S3_BUCKET="vibe-uploads"
+```
+
+### 3. Generate Database Client & Seed Data
+Generate the Prisma client:
+```bash
+npx prisma generate
+```
+
+Push the database schema (creates tables):
+```bash
+npm run db:push
+```
+
+Seed the database with global mock profiles and vibe data:
+```bash
+npm run db:seed
+```
+
+### 4. Run Locally
+```bash
+npm run dev
+```
+
+The app will start at `http://localhost:3000`.
+
+---
+
+## 📈 Demo Credentials
+
+You can log in to the seeded database using:
+* **Email:** `demo@vibe.app`
+* **Password:** `demo123`
