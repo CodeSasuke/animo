@@ -35,7 +35,7 @@ export default function Navbar({ isLoggedIn = false, userName }: NavbarProps) {
         <div className="navbar-content">
           <Link href="/" className="navbar-logo" id="navbar-logo">
             <span className="navbar-logo-icon">✨</span>
-            Vibe
+            Animo
           </Link>
 
           <div className="navbar-nav" id="navbar-nav">
@@ -64,7 +64,7 @@ export default function Navbar({ isLoggedIn = false, userName }: NavbarProps) {
             ) : (
               <Link href="/auth/login" className="btn btn-primary btn-sm" id="nav-login-btn">
                 <LogIn size={16} />
-                Join Vibe
+                Join Animo
               </Link>
             )}
           </div>

@@ -62,7 +62,7 @@ export default function TrendingPage() {
           <div style={{ textAlign: "center", marginBottom: "var(--space-2xl)" }}>
             <h1 className="heading-display heading-lg" style={{ marginBottom: "var(--space-sm)" }}>
               <TrendingUp size={28} style={{ display: "inline", verticalAlign: "middle" }} />{" "}
-              Trending <span className="text-gradient">Vibes</span>
+              Trending <span className="text-gradient">Animos</span>
             </h1>
             <p style={{ color: "var(--text-secondary)" }}>
               What the world is feeling right now
@@ -104,7 +104,7 @@ export default function TrendingPage() {
           {/* Stats Grid */}
           <div className="stats-grid" style={{ maxWidth: "var(--content-width)", margin: "0 auto var(--space-2xl)" }}>
             {[
-              { icon: <BarChart3 size={20} />, value: data.stats.totalToday.toLocaleString(), label: "Vibes Today" },
+              { icon: <BarChart3 size={20} />, value: data.stats.totalToday.toLocaleString(), label: "Animos Today" },
               { icon: <TrendingUp size={20} />, value: data.stats.totalWeek.toLocaleString(), label: "This Week" },
               { icon: <Users size={20} />, value: data.stats.totalUsers.toLocaleString(), label: "Users" },
               { icon: <Globe size={20} />, value: data.stats.activeCountries.toString(), label: "Countries" },

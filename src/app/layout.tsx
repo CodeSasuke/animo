@@ -15,12 +15,13 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Vibe — Share Your Mood. Find Your People.",
+  title: "Animo — Share Your Mood. Find Your People.",
   description:
-    "A social mood discovery platform where you share your vibe and connect with people worldwide who feel the same way. Real-time global mood map, trending vibes, and mood matching.",
+    "A social mood discovery platform where you share your vibe and connect with people worldwide who feel the same way. Real-time global mood map, trending feelings, and mood matching.",
   keywords: [
     "mood",
     "social",
+    "animo",
     "vibe",
     "feelings",
     "global",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     "mood tracking",
   ],
   openGraph: {
-    title: "Vibe — Share Your Mood. Find Your People.",
+    title: "Animo — Share Your Mood. Find Your People.",
     description:
       "Share your vibe and connect with people worldwide who feel the same way.",
     type: "website",

@@ -97,7 +97,7 @@ export default function FeedPage() {
           {/* Header */}
           <div style={{ textAlign: "center", marginBottom: "var(--space-xl)" }}>
             <h1 className="heading-display heading-lg" style={{ marginBottom: "var(--space-sm)" }}>
-              Vibe <span className="text-gradient">Feed</span>
+              Animo <span className="text-gradient">Feed</span>
             </h1>
             <p style={{ color: "var(--text-secondary)" }}>
               See what the world is feeling right now

@@ -92,7 +92,7 @@ export default function HomePage() {
                 }}
               >
                 <span className="pulse-dot" />
-                <span>{vibeCount.toLocaleString()} vibes shared worldwide</span>
+                <span>{vibeCount.toLocaleString()} animos shared worldwide</span>
               </div>
 
               <h1
@@ -426,7 +426,7 @@ export default function HomePage() {
           }}
         >
           <p>
-            Built with 💜 for the AWS x Vercel Hackathon · Powered by Aurora DSQL
+            Animo · Built with 💜 for the AWS x Vercel Hackathon · Powered by Aurora DSQL
           </p>
         </footer>
       </main>
